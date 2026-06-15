@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guía Power BI Desktop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --blue: #185FA5;
+    --blue-light: #EFF3FB;
+    --blue-mid: #378ADD;
+    --teal: #1D9E75;
+    --teal-light: #E1F5EE;
+    --amber: #BA7517;
+    --amber-light: #FAEEDA;
+    --gray: #5F5E5A;
+    --gray-light: #F1EFE8;
+    --text: #1a1a1a;
+    --text-secondary: #555;
+    --text-tertiary: #888;
+    --border: rgba(0,0,0,.1);
+    --border-strong: rgba(0,0,0,.18);
+    --surface: #fff;
+    --bg: #F7F8FC;
+    --bg-secondary: #F1F3F9;
+    --mono: 'JetBrains Mono', monospace;
+    --sans: 'Inter', sans-serif;
+  }
+
+  body {
+    font-family: var(--sans);
+    background: var(--bg);
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.65;
+  }
+
+  /* Layout */
+  .page { max-width: 960px; margin: 0 auto; padding: 0 2rem 4rem; }
+
+  /* Nav */
+  .topbar {
+    background: var(--blue);
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    height: 48px;
+  }
+  .topbar-brand { color: #fff; font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+  .topbar-brand i { font-size: 18px; }
+  .topbar-links { display: flex; gap: 0; overflow-x: auto; scrollbar-width: none; }
+  .topbar-links::-webkit-scrollbar { display: none; }
+  .topbar-link { color: rgba(255,255,255,.65); font-size: 13px; padding: 0 14px; height: 48px; display: flex; align-items: center; text-decoration: none; white-space: nowrap; transition: color .15s, background .15s; }
+  .topbar-link:hover { color: #fff; background: rgba(255,255,255,.1); }
+
+  /* Hero */
+  .hero {
+    padding: 3.5rem 0 2.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--blue-light); color: var(--blue);
+    font-size: 12px; font-weight: 500;
+    padding: 4px 12px; border-radius: 20px; margin-bottom: 1.25rem;
+  }
+  .hero-title { font-size: 36px; font-weight: 600; line-height: 1.2; margin-bottom: .75rem; letter-spacing: -.5px; }
+  .hero-title em { color: var(--blue); font-style: normal; }
+  .hero-sub { font-size: 16px; color: var(--text-secondary); max-width: 600px; line-height: 1.7; margin-bottom: 1.5rem; }
+  .pill-row { display: flex; gap: 8px; flex-wrap: wrap; }
+  .pill { font-size: 12px; padding: 4px 14px; border-radius: 20px; border: 1px solid var(--border-strong); color: var(--text-secondary); background: var(--surface); cursor: default; }
+
+  /* Sections */
+  .section { padding: 2.5rem 0; border-bottom: 1px solid var(--border); }
+  .section:last-child { border-bottom: none; }
+  .section-label {
+    font-size: 11px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase;
+    color: var(--blue); margin-bottom: 1.5rem; display: flex; align-items: center; gap: 8px;
+  }
+  .section-label::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+  .section-title { font-size: 20px; font-weight: 600; margin-bottom: .5rem; }
+  .section-desc { color: var(--text-secondary); margin-bottom: 1.5rem; font-size: 14px; }
+
+  /* Cards grid */
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+  .card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 12px; padding: 1.25rem 1.25rem 1rem;
+    transition: border-color .15s, box-shadow .15s;
+  }
+  .card:hover { border-color: var(--blue); box-shadow: 0 2px 12px rgba(24,95,165,.08); }
+  .card-icon { font-size: 22px; color: var(--blue); margin-bottom: .65rem; }
+  .card-title { font-size: 13px; font-weight: 600; margin-bottom: .35rem; }
+  .card-desc { font-size: 12px; color: var(--text-secondary); line-height: 1.65; }
+
+  /* Interface mockup */
+  .interface-grid {
+    display: grid;
+    grid-template-columns: 210px 1fr 165px;
+    gap: 10px;
+    height: 360px;
+    margin-bottom: .75rem;
+  }
+  .panel {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 10px; padding: 12px; display: flex; flex-direction: column; gap: 6px;
+    overflow: hidden;
+  }
+  .panel-title { font-size: 12px; font-weight: 600; color: var(--text-secondary); margin-bottom: 4px; display: flex; align-items: center; gap: 6px; }
+  .panel-title i { font-size: 14px; color: var(--blue); }
+  .canvas-area { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; display: flex; flex-direction: column; overflow: hidden; }
+  .canvas-ribbon { background: var(--blue); padding: 8px 14px; display: flex; gap: 6px; align-items: center; flex-shrink: 0; }
+  .ribbon-tab { font-size: 11px; color: rgba(255,255,255,.65); padding: 3px 10px; border-radius: 4px; cursor: default; }
+  .ribbon-tab.active { background: rgba(255,255,255,.2); color: #fff; font-weight: 500; }
+  .canvas-body { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 10px; }
+  .viz-block { background: var(--bg-secondary); border: 1px solid var(--border); border-radius: 7px; padding: 10px; display: flex; flex-direction: column; gap: 4px; }
+  .viz-label { font-size: 10px; color: var(--text-tertiary); display: flex; align-items: center; gap: 4px; }
+  .field-row { display: flex; align-items: center; gap: 7px; padding: 5px 7px; border-radius: 6px; font-size: 12px; cursor: default; }
+  .field-row:hover { background: var(--bg-secondary); }
+  .fi { font-size: 13px; color: var(--blue); }
+  .drop-zone { background: var(--surface); border: 1px dashed var(--border-strong); border-radius: 5px; padding: 7px; font-size: 10px; color: var(--text-tertiary); text-align: center; }
+  .drop-zone span { color: var(--blue); display: block; font-weight: 500; }
+
+  /* Flow */
+  .flow { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .flow-step {
+    display: flex; align-items: center; gap: 8px;
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 10px; padding: 10px 16px; font-size: 13px; font-weight: 500;
+    transition: border-color .15s;
+  }
+  .flow-step:hover { border-color: var(--blue); }
+  .flow-step i { font-size: 17px; color: var(--blue); }
+  .flow-arrow { color: var(--text-tertiary); font-size: 18px; flex-shrink: 0; }
+
+  /* DAX */
+  .dax-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+  .dax-card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 1rem 1.1rem; }
+  .dax-fn { font-family: var(--mono); font-size: 13px; color: var(--blue); font-weight: 500; margin-bottom: .3rem; }
+  .dax-desc { font-size: 12px; color: var(--text-secondary); line-height: 1.6; margin-bottom: .5rem; }
+  .dax-example { font-family: var(--mono); font-size: 11px; color: var(--text-secondary); background: var(--bg-secondary); border-radius: 5px; padding: .4rem .6rem; border-left: 3px solid var(--blue); white-space: pre-wrap; word-break: break-all; }
+
+  /* Tips */
+  .tips-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+  .tip { border-left: 3px solid var(--blue); padding: .7rem 1rem; background: var(--surface); border-radius: 0 10px 10px 0; border: 1px solid var(--border); border-left: 3px solid var(--blue); }
+  .tip-title { font-size: 13px; font-weight: 600; margin-bottom: .25rem; display: flex; align-items: center; gap: 6px; }
+  .tip-title i { font-size: 14px; color: var(--blue); }
+  .tip-body { font-size: 12px; color: var(--text-secondary); line-height: 1.65; }
+
+  /* Table */
+  .ref-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .ref-table th { background: var(--bg-secondary); padding: 10px 14px; text-align: left; font-weight: 600; font-size: 12px; color: var(--text-secondary); border-bottom: 1px solid var(--border-strong); }
+  .ref-table td { padding: 9px 14px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  .ref-table tr:last-child td { border-bottom: none; }
+  .ref-table tr:hover td { background: var(--bg-secondary); }
+  .ref-table .mono { font-family: var(--mono); font-size: 11px; color: var(--blue); }
+  .table-wrap { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+
+  /* Mode badges */
+  .badge { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 500; padding: 3px 8px; border-radius: 20px; }
+  .badge-blue { background: var(--blue-light); color: var(--blue); }
+  .badge-teal { background: var(--teal-light); color: var(--teal); }
+  .badge-amber { background: var(--amber-light); color: var(--amber); }
+
+  /* Footer */
+  .footer { margin-top: 3rem; padding: 2rem 0; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+  .footer-brand { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 500; color: var(--blue); }
+  .footer-brand i { font-size: 18px; }
+  .footer-meta { font-size: 12px; color: var(--text-tertiary); }
+
+  /* Print */
+  @media print {
+    .topbar { position: static; }
+    .section { page-break-inside: avoid; }
+  }
+
+  @media (max-width: 680px) {
+    .interface-grid { grid-template-columns: 1fr; height: auto; }
+    .canvas-body { grid-template-columns: 1fr; }
+    .hero-title { font-size: 26px; }
+    .flow { flex-direction: column; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="topbar">
+  <div class="topbar-brand"><i class="ti ti-chart-bar"></i> Power BI Desktop</div>
+  <div class="topbar-links">
+    <a href="#interfaz" class="topbar-link">Interfaz</a>
+    <a href="#flujo" class="topbar-link">Flujo</a>
+    <a href="#conectores" class="topbar-link">Conectores</a>
+    <a href="#powerquery" class="topbar-link">Power Query</a>
+    <a href="#dax" class="topbar-link">DAX</a>
+    <a href="#visuales" class="topbar-link">Visuales</a>
+    <a href="#modos" class="topbar-link">Modos</a>
+    <a href="#atajos" class="topbar-link">Atajos</a>
+    <a href="#tips" class="topbar-link">Buenas prácticas</a>
+  </div>
+</nav>
+
+<div class="page">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-badge"><i class="ti ti-chart-bar"></i> Guía de referencia completa</div>
+    <h1 class="hero-title">Tu mapa del <em>universo Power BI</em></h1>
+    <p class="hero-sub">Desde conectar datos hasta publicar dashboards interactivos. Todo lo esencial en un solo documento, desde la interfaz hasta DAX avanzado.</p>
+    <div class="pill-row">
+      <span class="pill">Interfaz</span>
+      <span class="pill">Flujo ETL</span>
+      <span class="pill">Power Query</span>
+      <span class="pill">DAX</span>
+      <span class="pill">Visualizaciones</span>
+      <span class="pill">Modos de almacenamiento</span>
+      <span class="pill">Atajos de teclado</span>
+      <span class="pill">Buenas prácticas</span>
+    </div>
+  </div>
+
+  <!-- INTERFAZ -->
+  <div class="section" id="interfaz">
+    <p class="section-label"><i class="ti ti-layout-dashboard"></i> La interfaz</p>
+    <p class="section-desc">Power BI Desktop tiene tres vistas principales: <strong>Informe</strong> (lienzo visual), <strong>Tabla</strong> (datos crudos) y <strong>Modelo</strong> (relaciones). Accede con los íconos de la barra lateral izquierda.</p>
+
+    <div class="interface-grid">
+      <!-- Panel izquierdo: datos -->
+      <div class="panel">
+        <div class="panel-title"><i class="ti ti-database"></i> Panel de datos</div>
+        <div class="field-row"><i class="ti ti-table fi"></i><span>Tabla Ventas</span></div>
+        <div style="padding-left:14px;display:flex;flex-direction:column;gap:2px">
+          <div class="field-row"><i class="ti ti-sum" style="font-size:12px;color:#BA7517"></i><span style="font-size:11px;color:var(--text-secondary)">Total Ingresos</span></div>
+          <div class="field-row"><i class="ti ti-calendar" style="font-size:12px;color:var(--blue)"></i><span style="font-size:11px;color:var(--text-secondary)">Fecha</span></div>
+          <div class="field-row"><i class="ti ti-category" style="font-size:12px;color:var(--blue)"></i><span style="font-size:11px;color:var(--text-secondary)">Región</span></div>
+          <div class="field-row"><i class="ti ti-tag" style="font-size:12px;color:var(--blue)"></i><span style="font-size:11px;color:var(--text-secondary)">Producto</span></div>
+        </div>
+        <div class="field-row" style="margin-top:4px"><i class="ti ti-table fi"></i><span>Tabla Clientes</span></div>
+        <div style="padding-left:14px;display:flex;flex-direction:column;gap:2px">
+          <div class="field-row"><i class="ti ti-key" style="font-size:12px;color:#3B6D11"></i><span style="font-size:11px;color:var(--text-secondary)">ClienteID</span></div>
+          <div class="field-row"><i class="ti ti-user" style="font-size:12px;color:var(--blue)"></i><span style="font-size:11px;color:var(--text-secondary)">Nombre</span></div>
+          <div class="field-row"><i class="ti ti-map-pin" style="font-size:12px;color:var(--blue)"></i><span style="font-size:11px;color:var(--text-secondary)">País</span></div>
+        </div>
+        <div style="margin-top:auto;background:var(--blue-light);border-radius:6px;padding:6px 9px;font-size:10px;color:var(--blue);line-height:1.4">
+          <i class="ti ti-link"></i> Vista Modelo → gestiona relaciones entre tablas
+        </div>
+      </div>
+
+      <!-- Centro: lienzo -->
+      <div class="canvas-area">
+        <div class="canvas-ribbon">
+          <span class="ribbon-tab active">Inicio</span>
+          <span class="ribbon-tab">Insertar</span>
+          <span class="ribbon-tab">Modelado</span>
+          <span class="ribbon-tab">Vista</span>
+          <span class="ribbon-tab">Optimizar</span>
+        </div>
+        <div class="canvas-body">
+          <div class="viz-block">
+            <div class="viz-label"><i class="ti ti-chart-bar" style="font-size:12px"></i> Ventas por región</div>
+            <div style="display:flex;flex-direction:column;gap:5px;margin-top:6px">
+              <div style="display:flex;align-items:center;gap:6px"><span style="font-size:9px;color:var(--text-tertiary);width:30px">Norte</span><div style="height:20px;border-radius:3px;background:var(--blue);opacity:.8;width:75%"></div></div>
+              <div style="display:flex;align-items:center;gap:6px"><span style="font-size:9px;color:var(--text-tertiary);width:30px">Sur</span><div style="height:20px;border-radius:3px;background:var(--blue);opacity:.8;width:50%"></div></div>
+              <div style="display:flex;align-items:center;gap:6px"><span style="font-size:9px;color:var(--text-tertiary);width:30px">Este</span><div style="height:20px;border-radius:3px;background:var(--blue);opacity:.8;width:88%"></div></div>
+              <div style="display:flex;align-items:center;gap:6px"><span style="font-size:9px;color:var(--text-tertiary);width:30px">Oeste</span><div style="height:20px;border-radius:3px;background:var(--blue);opacity:.8;width:62%"></div></div>
+            </div>
+          </div>
+          <div class="viz-block">
+            <div class="viz-label"><i class="ti ti-chart-pie" style="font-size:12px"></i> Cuota por producto</div>
+            <svg viewBox="0 0 70 70" style="width:64px;height:64px;margin:auto;display:block">
+              <circle cx="35" cy="35" r="25" fill="none" stroke="#185FA5" stroke-width="12" stroke-dasharray="94 63" stroke-dashoffset="25"/>
+              <circle cx="35" cy="35" r="25" fill="none" stroke="#9FE1CB" stroke-width="12" stroke-dasharray="50 107" stroke-dashoffset="-69"/>
+              <circle cx="35" cy="35" r="25" fill="none" stroke="#FAC775" stroke-width="12" stroke-dasharray="14 143" stroke-dashoffset="-119"/>
+            </svg>
+          </div>
+          <div class="viz-block" style="grid-column:1/-1">
+            <div class="viz-label"><i class="ti ti-trending-up" style="font-size:12px"></i> Tendencia mensual de ingresos</div>
+            <svg viewBox="0 0 340 48" style="width:100%;margin-top:4px">
+              <polyline points="0,42 50,35 100,38 150,22 200,27 250,12 300,17 340,7" fill="none" stroke="#185FA5" stroke-width="2"/>
+              <polyline points="0,42 50,35 100,38 150,22 200,27 250,12 300,17 340,7 340,48 0,48" fill="#EFF3FB" stroke="none" opacity=".6"/>
+              <circle cx="340" cy="7" r="3" fill="#185FA5"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel derecho: visual -->
+      <div class="panel">
+        <div class="panel-title"><i class="ti ti-adjustments"></i> Panel visual</div>
+        <div style="font-size:10px;font-weight:600;color:var(--text-tertiary);margin-bottom:4px;text-transform:uppercase;letter-spacing:.06em">Campos</div>
+        <div class="drop-zone">Eje X<br><span>Fecha</span></div>
+        <div class="drop-zone">Valores<br><span>∑ Ingresos</span></div>
+        <div class="drop-zone" style="color:var(--text-tertiary)">Leyenda<br><span style="color:var(--text-tertiary)">+ Agregar campo</span></div>
+        <div style="font-size:10px;font-weight:600;color:var(--text-tertiary);margin:8px 0 4px;text-transform:uppercase;letter-spacing:.06em">Formato</div>
+        <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--text-secondary);padding:4px 0;border-bottom:1px solid var(--border)"><span>Título</span><span style="color:var(--blue)">Activado</span></div>
+        <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--text-secondary);padding:4px 0;border-bottom:1px solid var(--border)"><span>Leyenda</span><span style="color:var(--blue)">Abajo</span></div>
+        <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--text-secondary);padding:4px 0"><span>Etiquetas</span><span style="color:var(--blue)">Sí</span></div>
+      </div>
+    </div>
+    <p style="font-size:11px;color:var(--text-tertiary);text-align:center">Barra lateral izquierda: <strong>Informe</strong> · <strong>Tabla</strong> · <strong>Modelo</strong> · <strong>DAX Studio</strong> (externo)</p>
+  </div>
+
+  <!-- FLUJO -->
+  <div class="section" id="flujo">
+    <p class="section-label"><i class="ti ti-arrow-right-circle"></i> Flujo de trabajo completo</p>
+    <p class="section-desc">El ciclo de vida típico de un informe Power BI en seis etapas secuenciales.</p>
+    <div class="flow">
+      <div class="flow-step"><i class="ti ti-plug"></i> Conectar datos</div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-step"><i class="ti ti-filter"></i> Power Query (ETL)</div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-step"><i class="ti ti-sitemap"></i> Modelo de datos</div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-step"><i class="ti ti-calculator"></i> Medidas DAX</div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-step"><i class="ti ti-chart-area"></i> Visualizar</div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-step"><i class="ti ti-cloud-upload"></i> Publicar en Service</div>
+    </div>
+    <div style="margin-top:1.25rem;background:var(--blue-light);border-radius:10px;padding:1rem 1.25rem;font-size:13px;color:#0C447C;line-height:1.65">
+      <strong>Principio fundamental:</strong> Transforma los datos en Power Query, no en DAX. Las transformaciones DAX son más lentas y menos reutilizables que las del motor M de Power Query. Mantén el modelo lo más limpio posible antes de calcular.
+    </div>
+  </div>
+
+  <!-- CONECTORES -->
+  <div class="section" id="conectores">
+    <p class="section-label"><i class="ti ti-plug"></i> Conectores de datos</p>
+    <p class="section-desc">Inicio → Obtener datos → Más. Power BI tiene más de 100 conectores nativos.</p>
+    <div class="cards">
+      <div class="card"><div class="card-icon"><i class="ti ti-file-spreadsheet"></i></div><div class="card-title">Excel / CSV</div><div class="card-desc">Soporte para hojas múltiples y rangos con nombre. Ideal para prototipado rápido. Cuidado con filas vacías al inicio.</div></div>
+      <div class="card"><div class="card-icon"><i class="ti ti-database"></i></div><div class="card-title">SQL Server</div><div class="card-desc">Import (snapshot) o DirectQuery (en vivo). Usa consultas nativas SQL para reducir datos antes de cargar.</div></div>
+      <div class="card"><div class="card-icon"><i class="ti ti-brand-google"></i></div><div class="card-title">Google Sheets / BigQuery</div><div class="card-desc">Conector BigQuery oficial. Sheets vía exportación CSV o conector Power Query personalizado.</div></div>
+      <div class="card"><div class="card-icon"><i class="ti ti-api"></i></div><div class="card-title">API REST / Web</div><div class="card-desc">Obtener datos → Web. PQ parsea JSON automáticamente. Usa parámetros para paginación.</div></div>
+      <div class="card"><div class="card-icon"><i class="ti ti-brand-sharepoint"></i></div><div class="card-title">SharePoint / OneDrive</div><div class="card-desc">Listas y carpetas con actualización programada en el Service. Perfecta para datos colaborativos.</div></div>
+      <div class="card"><div class="card-icon"><i class="ti ti-chart-dots"></i></div><div class="card-title">Python / R</div><div class="card-desc">Script como fuente o como paso de transformación. Requiere runtime instalado. Útil para ML y estadística.</div></div>
+      <div class="card"><div class="card-icon"><i class="ti ti-brand-azure"></i></div><div class="card-title">Azure Synapse / ADLS</div><div class="card-desc">Conector nativo para analítica a escala. Compatible con DirectLake en Fabric.</div></div>
+      <div class="card"><div class="card-icon"><i class="ti ti-refresh"></i></div><div class="card-title">Dataverse / Dynamics</div><div class="card-desc">Ecosistema Microsoft. Tablas de Dataverse disponibles directamente con autenticación AAD.</div></div>
+    </div>
+  </div>
+
+  <!-- POWER QUERY -->
+  <div class="section" id="powerquery">
+    <p class="section-label"><i class="ti ti-filter"></i> Power Query — transformaciones clave</p>
+    <p class="section-desc">El editor M es el motor ETL de Power BI. Cada paso queda registrado en el panel "Pasos aplicados" y es reproducible y auditable.</p>
+    <div class="cards">
+      <div class="card"><div class="card-icon"><i class="ti ti-eraser"></i></div><div class="card-title">Quitar filas/columnas</div><div class="card-desc">Eliminar duplicados, blancos, errores. Clic derecho en columna → Quitar. Siempre antes de combinar.</div></div>
+      <div class="card"><div class="card-icon"><i class="ti ti-arrow-merge"></i></div><div class="card-title">Combinar consultas</div><div class="card-desc">Merge (JOIN por columna clave) y Append (apila filas, equivalente a UNION). En Inicio → Combinar.</div></div>
+      <div class="card"><div class="card-icon"><i class="ti ti-table-column"></i></div><div class="card-title">Dinamizar / Anular pivot</div><div class="card-desc">Transforma columnas en filas (Anular dinamización) o viceversa (Dinamizar). Esencial para datos tabulados horizontalmente.</div></div>
+      <div class="card"><div class="card-icon"><i class="ti ti-variable"></i></div><div class="card-title">Tipos de datos</div><div class="card-desc">Establece el tipo correcto (Fecha, Número entero, Decimal, Texto) antes de cargar. Evita conversiones implícitas en DAX.</div></div>
+      <div class="card"><div class="card-icon"><i class="ti ti-code"></i></div><div class="card-title">Editor M avanzado</div><div class="card-desc">Ver → Editor avanzado. Lenguaje funcional puro. Permite bucles, funciones reutilizables y parámetros dinámicos.</div></div>
+      <div class="card"><div class="card-icon"><i class="ti ti-box-multiple"></i></div><div class="card-title">Consultas de referencia</div><div class="card-desc">Reutiliza una consulta como base para otra sin duplicar datos. Clic derecho → Referencia (no Duplicar).</div></div>
+      <div class="card"><div class="card-icon"><i class="ti ti-settings"></i></div><div class="card-title">Parámetros</div><div class="card-desc">Inicio → Administrar parámetros. Cambia servidores, rutas o filtros sin editar las consultas manualmente.</div></div>
+      <div class="card"><div class="card-icon"><i class="ti ti-eye-off"></i></div><div class="card-title">Deshabilitar carga</div><div class="card-desc">Clic derecho en consulta → Habilitar carga (desmarcar). Úsalo para consultas auxiliares que no necesitas en el modelo.</div></div>
+    </div>
+
+    <div style="margin-top:1.5rem">
+      <p style="font-size:13px;font-weight:600;margin-bottom:.75rem">Funciones M más usadas</p>
+      <div class="table-wrap">
+        <table class="ref-table">
+          <thead><tr><th>Función M</th><th>Descripción</th><th>Ejemplo</th></tr></thead>
+          <tbody>
+            <tr><td class="mono">Table.SelectRows</td><td>Filtra filas por condición</td><td class="mono">Table.SelectRows(Origen, each [Año] = 2024)</td></tr>
+            <tr><td class="mono">Table.AddColumn</td><td>Añade columna calculada</td><td class="mono">Table.AddColumn(t, "Margen", each [P]-[C])</td></tr>
+            <tr><td class="mono">Text.Upper / Lower</td><td>Normaliza texto</td><td class="mono">Text.Upper([Nombre])</td></tr>
+            <tr><td class="mono">Date.From</td><td>Convierte a tipo fecha</td><td class="mono">Date.From([FechaTexto])</td></tr>
+            <tr><td class="mono">List.Distinct</td><td>Valores únicos de una lista</td><td class="mono">List.Distinct(t[Categoría])</td></tr>
+            <tr><td class="mono">Table.NestedJoin</td><td>Join entre tablas</td><td class="mono">Table.NestedJoin(t1,"ID",t2,"ID","Nueva",JoinKind.Left)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- DAX -->
+  <div class="section" id="dax">
+    <p class="section-label"><i class="ti ti-calculator"></i> DAX — Data Analysis Expressions</p>
+    <p class="section-desc">DAX opera sobre contextos de filtro y fila. Entender la diferencia entre ambos es la clave para dominar el lenguaje.</p>
+
+    <div class="dax-grid">
+      <div class="dax-card">
+        <div class="dax-fn">CALCULATE</div>
+        <div class="dax-desc">La función más poderosa. Evalúa una expresión modificando el contexto de filtro activo. Puede añadir, quitar o sobrescribir filtros.</div>
+        <div class="dax-example">Ventas EU =
+CALCULATE(
+  [Total Ventas],
+  Region[País] = "España"
+)</div>
+      </div>
+      <div class="dax-card">
+        <div class="dax-fn">SUMX / AVERAGEX</div>
+        <div class="dax-desc">Iteradores: recorren tabla fila a fila, evalúan la expresión en cada fila y agregan el resultado. Úsalos cuando la lógica no es simple suma.</div>
+        <div class="dax-example">Margen Total =
+SUMX(
+  Ventas,
+  [Precio] - [Coste]
+)</div>
+      </div>
+      <div class="dax-card">
+        <div class="dax-fn">RELATED / RELATEDTABLE</div>
+        <div class="dax-desc">RELATED trae un valor del lado "uno" de una relación. RELATEDTABLE devuelve la tabla del lado "muchos" para iterar.</div>
+        <div class="dax-example">Categoría =
+RELATED(Productos[Categoría])</div>
+      </div>
+      <div class="dax-card">
+        <div class="dax-fn">SAMEPERIODLASTYEAR</div>
+        <div class="dax-desc">Inteligencia de tiempo: devuelve un conjunto de fechas del año anterior. Requiere tabla de fechas marcada correctamente.</div>
+        <div class="dax-example">Ventas AA =
+CALCULATE(
+  [Total Ventas],
+  SAMEPERIODLASTYEAR(Calendario[Date])
+)</div>
+      </div>
+      <div class="dax-card">
+        <div class="dax-fn">DIVIDE</div>
+        <div class="dax-desc">División segura con manejo de división por cero incorporado. Tercer argumento es el valor alternativo (0 o BLANK).</div>
+        <div class="dax-example">% Margen =
+DIVIDE(
+  [Margen Total],
+  [Total Ventas],
+  0
+)</div>
+      </div>
+      <div class="dax-card">
+        <div class="dax-fn">VAR / RETURN</div>
+        <div class="dax-desc">Variables para legibilidad y para evitar recalcular expresiones costosas. Las variables son constantes: no cambian dentro de la medida.</div>
+        <div class="dax-example">Cumplimiento =
+VAR Meta = 100000
+VAR Real = [Total Ventas]
+RETURN DIVIDE(Real, Meta)</div>
+      </div>
+      <div class="dax-card">
+        <div class="dax-fn">ALL / ALLEXCEPT</div>
+        <div class="dax-desc">ALL elimina todos los filtros de una tabla o columna. ALLEXCEPT elimina todos excepto los indicados. Úsalos dentro de CALCULATE.</div>
+        <div class="dax-example">% del Total =
+DIVIDE(
+  [Ventas],
+  CALCULATE([Ventas], ALL(Productos))
+)</div>
+      </div>
+      <div class="dax-card">
+        <div class="dax-fn">RANKX</div>
+        <div class="dax-desc">Clasifica un valor dentro de una tabla según una expresión. Muy usado para top N y rankings dinámicos.</div>
+        <div class="dax-example">Ranking Ventas =
+RANKX(
+  ALL(Clientes),
+  [Total Ventas]
+)</div>
+      </div>
+      <div class="dax-card">
+        <div class="dax-fn">FILTER</div>
+        <div class="dax-desc">Devuelve una tabla filtrada. Se usa como argumento de CALCULATE o SUMX. Evita usarlo solo cuando basta con CALCULATE.</div>
+        <div class="dax-example">Ventas Premium =
+CALCULATE(
+  [Total Ventas],
+  FILTER(Productos, [Precio] > 500)
+)</div>
+      </div>
+      <div class="dax-card">
+        <div class="dax-fn">SWITCH / IF</div>
+        <div class="dax-desc">SWITCH(TRUE()) para lógica múltiple. IF para binario. Evita anidamientos profundos: usa variables para limpiar la lógica.</div>
+        <div class="dax-example">Segmento =
+SWITCH(TRUE(),
+  [Ventas] > 10000, "Alto",
+  [Ventas] > 5000,  "Medio",
+  "Bajo"
+)</div>
+      </div>
+      <div class="dax-card">
+        <div class="dax-fn">DATEADD</div>
+        <div class="dax-desc">Desplaza un rango de fechas un número de intervalos. Más flexible que SAMEPERIODLASTYEAR para períodos personalizados.</div>
+        <div class="dax-example">Ventas MesAnterior =
+CALCULATE(
+  [Ventas],
+  DATEADD(Calendario[Date], -1, MONTH)
+)</div>
+      </div>
+      <div class="dax-card">
+        <div class="dax-fn">SELECTEDVALUE</div>
+        <div class="dax-desc">Devuelve el valor único seleccionado en un segmentador/filtro. Útil para títulos dinámicos y medidas condicionales.</div>
+        <div class="dax-example">TítuloMes =
+"Ventas de " &
+SELECTEDVALUE(Calendario[Mes], "todos los meses")</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- VISUALES -->
+  <div class="section" id="visuales">
+    <p class="section-label"><i class="ti ti-chart-area"></i> Tipos de visualizaciones</p>
+    <p class="section-desc">Elige el visual correcto según la pregunta que responde: comparación, distribución, composición, relación o tendencia.</p>
+    <div class="cards">
+      <div class="card"><div class="card-icon"><i class="ti ti-chart-bar"></i></div><div class="card-title">Barras / Columnas</div><div class="card-desc">Comparar categorías. Apiladas para proporciones. Agrupadas para comparar series. Ordena siempre de mayor a menor.</div></div>
+      <div class="card"><div class="card-icon"><i class="ti ti-chart-line"></i></div><div class="card-title">Líneas / Área</div><div class="card-desc">Tendencias en el tiempo. Combina con columnas en el gráfico "Líneas y columnas apiladas" para comparar magnitudes.</div></div>
+      <div class="card"><div class="card-icon"><i class="ti ti-chart-pie"></i></div><div class="card-title">Circular / Anillo</div><div class="card-desc">Composición de un todo. Máximo 5-6 segmentos. Prefiere barras apiladas si hay más categorías.</div></div>
+      <div class="card"><div class="card-icon"><i class="ti ti-chart-scatter"></i></div><div class="card-title">Dispersión / Burbuja</div><div class="card-desc">Relación entre dos métricas numéricas. Burbuja añade una tercera variable como tamaño.</div></div>
+      <div class="card"><div class="card-icon"><i class="ti ti-map-pin"></i></div><div class="card-title">Mapa / Mapa coroplético</div><div class="card-desc">Datos geográficos. Necesita columna de lat/lon o nombres reconocibles por Bing Maps.</div></div>
+      <div class="card"><div class="card-icon"><i class="ti ti-table"></i></div><div class="card-title">Tabla / Matriz</div><div class="card-desc">Tabla: filas planas. Matriz: jerarquías con subtotales. Usa formato condicional (barras de datos, escalas de color).</div></div>
+      <div class="card"><div class="card-icon"><i class="ti ti-gauge"></i></div><div class="card-title">KPI / Tarjeta</div><div class="card-desc">Métrica única con objetivo o comparación. Ideal en la parte superior del informe como resumen ejecutivo.</div></div>
+      <div class="card"><div class="card-icon"><i class="ti ti-filter"></i></div><div class="card-title">Segmentador (Slicer)</div><div class="card-desc">Filtro interactivo para el usuario final. Modos: lista, menú desplegable, deslizador de fechas, entre/búsqueda.</div></div>
+      <div class="card"><div class="card-icon"><i class="ti ti-chart-candle"></i></div><div class="card-title">Cascada / Embudo</div><div class="card-desc">Cascada para variaciones acumuladas. Embudo para tasas de conversión en pasos secuenciales.</div></div>
+      <div class="card"><div class="card-icon"><i class="ti ti-box-multiple"></i></div><div class="card-title">Treemap</div><div class="card-desc">Composición jerárquica con área proporcional al valor. Útil para datos con muchas subcategorías anidadas.</div></div>
+    </div>
+
+    <div style="margin-top:1.5rem;padding:1rem 1.25rem;background:var(--blue-light);border-radius:10px;font-size:13px;color:#0C447C;line-height:1.7">
+      <strong>Interacciones entre visuales:</strong> Por defecto, al hacer clic en un elemento de un visual, filtra todos los demás. Puedes cambiar esto en Formato → Editar interacciones. Las opciones son: Filtrar, Resaltar, o Ninguna. Úsalo para evitar cruce de filtros no deseados.
+    </div>
+  </div>
+
+  <!-- MODOS DE ALMACENAMIENTO -->
+  <div class="section" id="modos">
+    <p class="section-label"><i class="ti ti-server"></i> Modos de almacenamiento</p>
+    <p class="section-desc">La decisión de modo afecta rendimiento, tamaño del archivo y latencia de datos.</p>
+    <div class="table-wrap">
+      <table class="ref-table">
+        <thead>
+          <tr><th>Modo</th><th>Descripción</th><th>Cuándo usarlo</th><th>Limitación</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="badge badge-blue"><i class="ti ti-download" style="font-size:11px"></i> Import</span></td>
+            <td>Los datos se copian y comprimen en el modelo .pbix</td>
+            <td>Menos de 1M-5M filas, datos históricos, máximo rendimiento</td>
+            <td>Necesita actualización manual o programada. Tamaño de archivo crece.</td>
+          </tr>
+          <tr>
+            <td><span class="badge badge-teal"><i class="ti ti-refresh" style="font-size:11px"></i> DirectQuery</span></td>
+            <td>Las consultas se lanzan en tiempo real a la fuente</td>
+            <td>Datos que cambian continuamente, volúmenes masivos, regulaciones de privacidad</td>
+            <td>Más lento, no todas las funciones DAX disponibles, depende de la BD.</td>
+          </tr>
+          <tr>
+            <td><span class="badge badge-amber"><i class="ti ti-stack" style="font-size:11px"></i> Dual (Composite)</span></td>
+            <td>La tabla puede comportarse como Import o DirectQuery según el contexto</td>
+            <td>Tablas de dimensión pequeñas en modelos Composite</td>
+            <td>Complejidad de modelo. Recomendado solo para tablas de dimensión.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ATAJOS -->
+  <div class="section" id="atajos">
+    <p class="section-label"><i class="ti ti-keyboard"></i> Atajos de teclado esenciales</p>
+    <p class="section-desc">Acelera tu flujo de trabajo dominando estos atajos en el editor de informes y en Power Query.</p>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+      <div class="table-wrap">
+        <p style="padding:10px 14px;font-size:12px;font-weight:600;color:var(--text-secondary);border-bottom:1px solid var(--border)">Informe (lienzo)</p>
+        <table class="ref-table">
+          <tbody>
+            <tr><td class="mono">Ctrl + Z</td><td>Deshacer</td></tr>
+            <tr><td class="mono">Ctrl + C / V</td><td>Copiar / pegar visual</td></tr>
+            <tr><td class="mono">Ctrl + D</td><td>Duplicar visual</td></tr>
+            <tr><td class="mono">Ctrl + G</td><td>Agrupar elementos</td></tr>
+            <tr><td class="mono">Alt + F4</td><td>Cerrar ventana</td></tr>
+            <tr><td class="mono">Tab</td><td>Mover entre visuales</td></tr>
+            <tr><td class="mono">F2</td><td>Renombrar elemento</td></tr>
+            <tr><td class="mono">Ctrl + Shift + P</td><td>Panel de performance</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="table-wrap">
+        <p style="padding:10px 14px;font-size:12px;font-weight:600;color:var(--text-secondary);border-bottom:1px solid var(--border)">Power Query</p>
+        <table class="ref-table">
+          <tbody>
+            <tr><td class="mono">Ctrl + Enter</td><td>Aplicar paso en editor M</td></tr>
+            <tr><td class="mono">Ctrl + K</td><td>Insertar paso personalizado</td></tr>
+            <tr><td class="mono">Ctrl + A</td><td>Seleccionar todo</td></tr>
+            <tr><td class="mono">F5</td><td>Actualizar vista previa</td></tr>
+            <tr><td class="mono">Ctrl + Z</td><td>Eliminar último paso</td></tr>
+            <tr><td class="mono">Ctrl + Shift + M</td><td>Abrir Editor Avanzado</td></tr>
+            <tr><td class="mono">Alt + ↑↓</td><td>Reordenar pasos</td></tr>
+            <tr><td class="mono">Ctrl + Clic col.</td><td>Selección múltiple</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- BUENAS PRÁCTICAS -->
+  <div class="section" id="tips">
+    <p class="section-label"><i class="ti ti-star"></i> Buenas prácticas</p>
+    <p class="section-desc">Convenciones que separan un modelo mantenible de uno que solo funciona en tu máquina.</p>
+    <div class="tips-grid">
+      <div class="tip">
+        <div class="tip-title"><i class="ti ti-calendar"></i> Tabla de fechas dedicada</div>
+        <div class="tip-body">Crea siempre una tabla Calendario con rango completo de años. Márcala como "Tabla de fechas" (Modelado → Marcar). Es obligatoria para funciones de inteligencia de tiempo DAX.</div>
+      </div>
+      <div class="tip">
+        <div class="tip-title"><i class="ti ti-calculator"></i> Medidas vs columnas calculadas</div>
+        <div class="tip-body">Medidas para agregaciones dinámicas (se calculan en tiempo de consulta). Columnas calculadas para clasificaciones estáticas (se almacenan en el modelo y consumen RAM).</div>
+      </div>
+      <div class="tip">
+        <div class="tip-title"><i class="ti ti-text-spellcheck"></i> Nomenclatura con prefijos</div>
+        <div class="tip-body">Prefija las medidas con <code>_</code> (ej. <em>_Total Ventas</em>) para que aparezcan al inicio del panel de datos. Usa Pascal Case para nombres de tablas, snake_case para columnas si hay muchos campos.</div>
+      </div>
+      <div class="tip">
+        <div class="tip-title"><i class="ti ti-eye-off"></i> Oculta lo que no usa el usuario</div>
+        <div class="tip-body">En Vista de Modelo, oculta columnas técnicas (IDs, claves foráneas, columnas de soporte DAX). Expón al usuario final solo los campos que necesita para crear visuales.</div>
+      </div>
+      <div class="tip">
+        <div class="tip-title"><i class="ti ti-star-half"></i> Modelo estrella siempre</div>
+        <div class="tip-body">Normaliza en un esquema estrella: tablas de hechos (transacciones) rodeadas de tablas de dimensión (Productos, Clientes, Fechas). Evita relaciones muchos-a-muchos cuando puedas.</div>
+      </div>
+      <div class="tip">
+        <div class="tip-title"><i class="ti ti-palette"></i> Tema visual desde el inicio</div>
+        <div class="tip-body">Define paleta corporativa al comenzar: Ver → Temas → Personalizar. Guarda el tema como JSON para reutilizarlo. Cambiar colores al final es costoso si hay muchos visuales.</div>
+      </div>
+      <div class="tip">
+        <div class="tip-title"><i class="ti ti-chart-infographic"></i> Formato condicional</div>
+        <div class="tip-body">En tablas y matrices, usa barras de datos, escalas de color e íconos en lugar de columnas de texto plano. Selecciona la columna → Herramientas de columna → Formato condicional.</div>
+      </div>
+      <div class="tip">
+        <div class="tip-title"><i class="ti ti-refresh"></i> Actualización incremental</div>
+        <div class="tip-body">Para tablas con millones de filas, configura actualización incremental (solo carga períodos nuevos). Reduce drásticamente el tiempo de refresco y la carga en la fuente de datos.</div>
+      </div>
+      <div class="tip">
+        <div class="tip-title"><i class="ti ti-shield-check"></i> Row-Level Security (RLS)</div>
+        <div class="tip-body">Define roles en Modelado → Administrar roles antes de publicar si diferentes usuarios deben ver subconjuntos de datos distintos. Prueba con "Ver como rol" antes de publicar.</div>
+      </div>
+      <div class="tip">
+        <div class="tip-title"><i class="ti ti-device-analytics"></i> Analizar rendimiento</div>
+        <div class="tip-body">Vista → Analizador de rendimiento → Iniciar grabación. Identifica qué visual consume más tiempo. DAX Studio (externo) permite análisis más profundo de consultas lentas.</div>
+      </div>
+      <div class="tip">
+        <div class="tip-title"><i class="ti ti-git-branch"></i> Control de versiones</div>
+        <div class="tip-body">Los archivos .pbix son binarios: úsalos con Git con precaución. Considera Power BI Projects (.pbip) para control de versiones real por archivos de texto plano (disponible en Preview).</div>
+      </div>
+      <div class="tip">
+        <div class="tip-title"><i class="ti ti-search"></i> Herramientas externas</div>
+        <div class="tip-body">DAX Studio para optimizar medidas, Tabular Editor para gestión del modelo, ALM Toolkit para comparar versiones. Se integran con Power BI Desktop vía pestaña Herramientas externas.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div class="footer-brand"><i class="ti ti-chart-bar"></i> Guía Power BI Desktop</div>
+    <div class="footer-meta">Referencia técnica · 2025 · Documentación oficial: docs.microsoft.com/power-bi</div>
+  </div>
+
+</div>
+
+</body>
+</html>
